@@ -1,0 +1,27 @@
+/* Working Chrome 61 layout before optional newer declarations. */
+:root{--offline-stage-width:92vw;--offline-stage-height:39vw;--offline-head:42px;--offline-top:0px;--offline-left:0px;--offline-right:0px;--offline-bottom:0px}
+html,body{margin:0;-webkit-tap-highlight-color:transparent}button{-webkit-appearance:none}
+#app{width:100vw;height:100vh}.turn-screen #app{width:100vh;height:100vw;left:100vw}
+@supports(height:100dvh){#app{width:100dvw;height:100dvh}.turn-screen #app{width:100dvh;height:100dvw;left:100dvw}}
+#app #stage{display:flex;justify-content:center;align-items:center;height:100%;box-sizing:border-box;padding:var(--offline-head) var(--offline-right) var(--offline-bottom) var(--offline-left)}
+#app #service #set{width:var(--offline-stage-width);height:var(--offline-stage-height);flex:none;margin:0}
+#app>header{padding:var(--offline-top) calc(var(--offline-right) + 8px) 0 calc(var(--offline-left) + 8px);height:var(--offline-head)}
+#app>header>*+*,#walktools>*+*,#stage-tools>*+*{margin-left:5px}
+#app #street.entry #tourHome{left:calc(var(--offline-left) + 12px);top:calc(var(--offline-top) + 10px)}
+#app #street.entry .streetTools{right:calc(var(--offline-right) + 14px)!important;width:118px;grid-gap:4px}
+#app #street.entry .streetTools button{grid-gap:6px}
+#app #street.entry #intro{bottom:calc(var(--offline-bottom) + 10px);left:calc(var(--offline-left) + 10px)}
+#app #street.entry .welcome{top:0!important;right:0!important;bottom:0!important;left:0!important}
+#app #street.entry[data-view=home] .welcome h1{font-size:42px;font-size:clamp(28px,min(5.85cqw,12.2cqh),88px)}
+#app #street.entry[data-view=home] .entry-wordmark{font-size:10px!important}
+#app #street.entry #modeActions{grid-gap:24px;top:auto;bottom:calc(var(--offline-bottom) + 2%);transform:translateX(-50%)}
+#app #street.entry #modeActions button{font-size:18px;font-size:clamp(16px,min(1.9cqw,4.45cqh),23px)}
+#app #walktools{right:calc(var(--offline-right) + 8px);bottom:calc(var(--offline-bottom) + 6px)}
+#app #walkhelp{top:calc(var(--offline-top) + 8px);left:calc(var(--offline-left) + 12px)}
+#veil:not([hidden]){display:flex;align-items:center;justify-content:center}
+#modal{width:88%;max-width:510px;-webkit-overflow-scrolling:touch}#modal.compact{width:82%;max-width:390px}
+#modal textarea{width:100%;-webkit-user-select:text;user-select:text}
+#app button:focus{color:#ffe09f!important;text-decoration:underline}#app #modal button:focus{color:#654721!important}
+#app #street.entry .streetTools button{font-size:14px;font-size:clamp(13px,1.43cqw,18px)}
+.new-menu{grid-gap:5px}.new-menu .market-drink{grid-column-gap:7px}
+@media(max-width:470px){html:not(.turn-screen) #app #street.entry[data-view=home] .welcome h1{font-size:33px}html:not(.turn-screen) #app>header .brand{font-size:13px}html:not(.turn-screen) #app>header button{padding:2px 5px}}

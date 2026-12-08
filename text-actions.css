@@ -1,0 +1,25 @@
+/* All in-game actions use ink and light, not boxed surfaces. Hit areas stay intact. */
+#app{--action-ivory:#fff1d0;--action-gold:#ffe09f;--action-shadow:0 1px 2px #172018,0 0 3px #172018,0 1px 7px #101910c9;--action-type:'Kaiti SC',KaiTi,STKaiti,'Noto Serif CJK SC','Songti SC',Georgia,serif}
+#app button{--action-color:var(--action-ivory);--action-focus:var(--action-gold);appearance:none;background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;border-radius:0;color:var(--action-color)!important;text-shadow:var(--action-shadow);font-family:var(--action-type)!important;font-weight:700;text-decoration:none;text-underline-offset:.30em;text-decoration-thickness:1px;text-decoration-color:currentColor}
+#app button:not(:where(.spot,#drop,#discard)){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+#app button:not(:disabled):is(:hover,:focus-visible){color:var(--action-focus)!important;text-decoration-line:underline;text-decoration-color:currentColor}
+#app button:not(:disabled):active{color:var(--action-focus)!important}
+#app button:disabled{opacity:.55}
+#app #modal button{--action-color:#254436;--action-focus:#654721;text-shadow:none}
+#app #modal button.gold{--action-color:#68451e}
+#app #modal button:disabled{--action-color:#675846;opacity:.72}
+#app button:is(.sel,.on,[aria-expanded=true],.glow):not(.spot){color:var(--action-focus)!important;text-decoration-line:underline}
+#app #modal button:is(.sel,.on,[aria-expanded=true],.glow){color:var(--action-focus)!important}
+#app button.pin.on::after{content:none}
+#app #street.entry #modeActions button{text-decoration:none}
+#app #street.entry button#tourEnter::before{border-color:#ffecb9;filter:drop-shadow(0 1px 1px #17261d)}
+#app #street.entry .streetTools,#app #walktools{background:none!important;border:0!important;box-shadow:none!important;border-radius:0}
+#app #street.entry .streetTools{width:clamp(112px,12.6cqw,160px);padding-inline:4px}
+#app #street.entry .streetTools button{font-weight:700}
+#app #street.entry .streetTools button[aria-pressed=true]{--action-color:var(--action-gold);text-decoration-line:underline}
+#app #street.entry .streetTools button[aria-pressed=true]::after{background:var(--action-gold);box-shadow:0 1px 3px #15251c}
+#app .tour-symbol{stroke:currentColor;filter:drop-shadow(0 1px 1px #142017) drop-shadow(0 0 2px #142017)}
+/* Labels on button hit areas sit directly above the actual objects. */
+#app .direct #objects button.spot span,#app button#drop strong,#app button#discard span{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;color:var(--action-ivory)!important;text-shadow:var(--action-shadow);font-family:var(--action-type);font-weight:700}
+#app .direct #objects button.spot:is(:hover,:focus-visible,.lit,.running) span,#app button#drop:is(:hover,:focus-visible,.hot,.lit) strong,#app button#discard:is(:hover,:focus-visible) span{color:var(--action-gold)!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#app .direct #objects button.spot span::after{background:#ffe1a9a3;filter:drop-shadow(0 1px 1px #17251b)}

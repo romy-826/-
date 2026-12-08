@@ -1,0 +1,46 @@
+/* Full-bleed title screen, separate from the playable outdoor tour. */
+#app > header[hidden],#app #street [hidden]{display:none!important}
+#app #street.entry{display:block;container-type:size;background:#202b31;color:#f3e3c1}
+#app #street.entry #model{top:0;right:0;bottom:0;left:0;inset:0;z-index:0}
+#app #street.entry[data-model=off] #streetpic{top:0;right:0;bottom:0;left:0;inset:0;background-image:url(art/title-meadow.webp);background-position:center 48%;z-index:0}
+#app #street.entry[data-view=home]::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 13%,#ffedca3d,transparent 47%),linear-gradient(0deg,#182c20ed 0%,#243a29a1 10%,#283b280e 31%,transparent 67%)}
+#app #street.entry[data-view=home] .welcome{position:absolute;top:0!important;right:0!important;bottom:0!important;left:0!important;inset:0!important;display:block;padding:0;z-index:2;pointer-events:none;text-align:center}
+.title-lockup{position:absolute;top:16.6%;left:50%;transform:translate(-50%,-50%);isolation:isolate;width:max-content;max-width:96%;padding:0 1.5em}
+#app #street.entry[data-view=home] .welcome h1{display:block;margin:0;font:700 clamp(28px,min(5.85cqw,12.2cqh),88px)/1.14 'Kaiti SC',KaiTi,STKaiti,'Noto Serif CJK SC','Songti SC',SimSun,serif;letter-spacing:.028em;color:#233f37;text-shadow:0 1px #f2e6ce80;white-space:nowrap}
+.title-r{font:italic 700 1.08em/.9 Georgia,serif;letter-spacing:.015em;margin-right:.045em}
+.title-no{font-size:.67em;margin-right:.075em;vertical-align:.12em;color:#496252}
+#app #street.entry[data-view=home] .entry-wordmark{display:block;margin:.55em 0 0;color:#3b5146;text-shadow:none;font:700 clamp(8px,min(1.05cqw,2.35cqh),14px)/1.3 Georgia,serif!important;letter-spacing:.40em;white-space:nowrap}
+#app #street.entry #modeActions{position:absolute;top:91.8%;left:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,4.4cqw,58px);width:max-content;max-width:94%;pointer-events:auto}
+#app #street.entry[data-view=home] .entry-wordmark::before,#app #street.entry[data-view=home] .entry-wordmark::after{content:'';display:inline-block;width:1.6em;border-top:1px solid #536e5ea8;vertical-align:middle;margin:0 .75em 0 .42em}
+#app #street.entry #modeActions::after{content:'';position:absolute;top:50%;left:50%;width:6px;height:6px;border:1px solid #f1d29c91;transform:translate(-50%,-50%) rotate(45deg);pointer-events:none}
+#app #street.entry #modeActions button{appearance:none;display:grid;place-items:center;position:relative;min-height:46px;border:0;border-radius:0;box-shadow:none;background:none;color:#f8eacb;padding:0 .5em;font:650 clamp(16px,min(1.9cqw,4.45cqh),23px)/1.25 'Kaiti SC',KaiTi,'Noto Serif CJK SC',Georgia,serif;letter-spacing:.12em;text-shadow:0 1px 4px #090f13,0 0 18px #090f13;white-space:nowrap;cursor:pointer}
+#app #street.entry #modeActions button::after{content:'';position:absolute;left:10%;bottom:3px;width:80%;height:1px;background:linear-gradient(90deg,transparent,#ebc889,transparent);opacity:.55;transform:scaleX(.76);transition:opacity .16s ease,transform .16s ease}
+#app #street.entry #modeActions button:hover,#app #street.entry #modeActions button:focus-visible{color:#fff7e5}
+#app #street.entry #modeActions button:hover::after,#app #street.entry #modeActions button:focus-visible::after{opacity:1;transform:scaleX(1)}
+#app #street.entry #entryNotice{position:absolute;bottom:1%;left:50%;transform:translateX(-50%);width:max-content;max-width:88%;margin:0;font-size:12px!important;color:#f8eacb;line-height:1.4}
+.tourHud{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:2;pointer-events:none}
+#app #street.entry .tourHud button,#app #street.entry #tourEnter{background:#1b2d25e8;color:#ffeaca;border:1px solid #d4b48088;border-radius:2px;box-shadow:0 2px 12px #060c0830;pointer-events:auto;font:600 clamp(12px,1.45cqw,16px)/1.2 system-ui,sans-serif}
+#app #street.entry .tourHud button:hover,#app #street.entry #tourEnter:hover{background:#30473b;border-color:#e2c690}
+#app #street.entry button:focus-visible{outline:2px solid #fff0bc;outline-offset:3px}
+#app #street.entry #tourHome{position:absolute;top:clamp(12px,4cqh,34px);left:clamp(12px,3.6cqw,45px);padding:8px 13px;min-height:40px}
+#app #street.entry #intro{position:absolute;bottom:clamp(9px,3cqh,26px);left:clamp(12px,3.6cqw,45px);max-width:62%;margin:0;padding:5px 8px;background:#182b23d4;color:#f5e3c5;font-size:clamp(11px,1.35cqw,14px);border-radius:2px}
+/* A single parchment rail, with engraved icons instead of six boxed buttons. */
+#app #street.entry .streetTools{position:absolute;top:50%;right:clamp(10px,3.4cqw,42px)!important;left:auto!important;bottom:auto!important;transform:translateY(-50%);display:grid;gap:clamp(4px,1.1cqh,10px);width:clamp(115px,13.4cqw,169px);padding:clamp(6px,2cqh,13px) clamp(8px,1.28cqw,16px);background:linear-gradient(110deg,#f8efdbfa,#e9dbbdeb);border-block:1px solid #bc995d;box-shadow:0 9px 24px #1a251c30,inset 0 1px #fff9ea84;pointer-events:auto}
+#app #street.entry .streetTools > div{display:grid;gap:0}
+#app #street.entry .streetTools button{display:grid;grid-template-columns:1.35em minmax(0,1fr) 7px;gap:clamp(5px,.72cqw,10px);align-items:center;text-align:left;width:100%;padding:4px 3px;min-height:clamp(33px,8.4cqh,47px);border:0;border-radius:0;border-bottom:1px solid #94724144;box-shadow:none;background:transparent;color:#2b4137;font:600 clamp(13px,1.43cqw,18px)/1.12 'Kaiti SC',KaiTi,'Noto Serif CJK SC',Georgia,serif;letter-spacing:.075em;transition:background .16s,color .16s;cursor:pointer}
+#app #street.entry .streetTools button:last-child{border-bottom-color:#94724157}
+#app #street.entry .streetTools > #orbit{border:0}
+.tour-label{white-space:nowrap}
+.tour-symbol{display:block;width:1.24em;height:1.24em;fill:none;stroke:#856034;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+#app #street.entry .streetTools button[aria-pressed=true]{color:#203a2b;font-weight:800;background:linear-gradient(90deg,#b28a482b,#b28a4809 80%);border-bottom-color:#98713e70}
+#app #street.entry .streetTools button[aria-pressed=true]::after{content:'';justify-self:end;width:5px;height:5px;background:#735429;transform:rotate(45deg)}
+#app #street.entry .streetTools button:hover{color:#182c21;background:#b68e4a38}
+#app #street.entry .streetTools button:focus-visible{outline:2px solid #31523d;outline-offset:1px}
+:lang(en) #app #street.entry .streetTools button{font-size:clamp(11px,1.22cqw,16px);letter-spacing:0}
+#app #street.entry #tourEnter{z-index:3;position:absolute;transform:translateY(-50%);white-space:nowrap;padding:6px 8px;min-height:32px;font-size:clamp(11px,1.35cqw,14px)}
+#app #street.entry #tourEnter::before{content:'';position:absolute;top:50%;right:100%;width:11px;border-block-start:1px solid #f2ce8f;pointer-events:none}
+#tourEnter.on-door{filter:brightness(1.28)}
+#walkhelp,.turn-screen #walkhelp{top:clamp(6px,2vh,16px);margin:0}
+@container(max-width:500px){#app #street.entry[data-view=home] .entry-wordmark{letter-spacing:.23em}#app #street.entry #modeActions button{font-size:15px;letter-spacing:.065em}}
+@container(max-height:335px){#app #street.entry .streetTools{gap:4px;padding-block:6px}#app #street.entry .streetTools button{min-height:30px}}
+@media(prefers-reduced-motion:reduce){#app #street.entry #modeActions button::after{transition:none}}
